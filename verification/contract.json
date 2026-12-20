@@ -1,0 +1,8 @@
+{
+  "scope": "调度延迟（runqueue ready-to-run）分析器，校验唤醒与上核时间戳顺序并统计均值与最大调度延迟。",
+  "domain": "3 次唤醒/上核时间戳序列（含逆序与显著慢延迟）共 24 组调度延迟统计。",
+  "mutant": [
+    "        if d > max_d { max_d = d; }",
+    "        if d < max_d { max_d = d; }"
+  ]
+}

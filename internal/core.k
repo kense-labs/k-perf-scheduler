@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn delay_valid(wake: i64, run: i64) -> bool {
+    return wake >= 0 && run >= wake;
+}
