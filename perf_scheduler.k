@@ -1,7 +1,7 @@
 namespace perf_scheduler;
 
 import std;
-import .internal.core;
+import .internal.perf_scheduler_core;
 
 struct SchedDelay {
     ok:      bool = false,
@@ -22,7 +22,7 @@ fn ready_delay(wake_ts: const i64[:], run_ts: const i64[:]) -> SchedDelay {
     var sum:   i64 = 0;
     var max_d: i64 = 0;
     for i in 0..wake_ts.len {
-        if !core::delay_valid(wake_ts[i], run_ts[i]) {
+        if !perf_scheduler_core::delay_valid(wake_ts[i], run_ts[i]) {
             return SchedDelay { ok: false, rc: 1, .. };
         }
         let d = run_ts[i] - wake_ts[i];

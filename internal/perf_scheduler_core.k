@@ -1,4 +1,4 @@
-namespace core;
+namespace perf_scheduler_core;
 
 import std;
 
