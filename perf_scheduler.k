@@ -10,12 +10,12 @@ struct SchedDelay {
     max_us:  i64  = 0,
 }
 
-fn scheduler_diagnostic(rc: i64) -> const u8[:] {
+inline fn scheduler_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "insufficient scheduler samples (<3) or run timestamp precedes wakeup";
 }
 
-fn ready_delay(wake_ts: const i64[:], run_ts: const i64[:]) -> SchedDelay {
+inline fn ready_delay(wake_ts: const i64[:], run_ts: const i64[:]) -> SchedDelay {
     if wake_ts.len < 3 || wake_ts.len != run_ts.len {
         return SchedDelay { ok: false, rc: 1, .. };
     }
